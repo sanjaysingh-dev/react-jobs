@@ -8,7 +8,7 @@ import AddJobPage from "./pages/AddJobPage";
 import EditJobPage from "./pages/EditJobPage";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import API_URL from "../api";
+import API_URL from "./api";
 
 import {
   Route,
