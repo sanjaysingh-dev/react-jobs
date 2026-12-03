@@ -8,6 +8,7 @@ import AddJobPage from "./pages/AddJobPage";
 import EditJobPage from "./pages/EditJobPage";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import API_URL from "./api";
 
 import {
   Route,
@@ -20,7 +21,7 @@ const App = () => {
   // Add
 
   const addJob = async (newJob) => {
-    const res = await fetch("/api/jobs", {
+    const res = await fetch(`${API_URL}/jobs`, {
       method: "POST",
       headers: {
         "Content-type": "application/json",
@@ -33,7 +34,7 @@ const App = () => {
   // Delete
 
   const deleteJob = async (id) => {
-    const res = await fetch(`/api/jobs/${id}`, {
+    const res = await fetch(`${API_URL}/jobs/${id}`, {
       method: "DELETE",
     });
     return;
@@ -42,7 +43,7 @@ const App = () => {
   // Update
 
   const updateJob = async (job) => {
-    const res = await fetch(`/api/jobs/${job.id}`, {
+    const res = await fetch(`${API_URL}/jobs/${job.id}`, {
       method: "PUT",
       headers: {
         "Content-type": "application/json",

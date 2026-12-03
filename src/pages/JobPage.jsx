@@ -3,6 +3,7 @@ import { FaArrowLeft, FaMapMarker } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { IoMdReturnLeft } from "react-icons/io";
 import { toast } from "react-toastify";
+import API_URL from "../api";
 
 const JobPage = ({ deleteJob }) => {
   const { id } = useParams();
@@ -112,7 +113,7 @@ const JobPage = ({ deleteJob }) => {
 };
 
 const jobLoader = async ({ params }) => {
-  const res = await fetch(`/api/jobs/${params.id}`);
+  const res = await fetch(`${API_URL}/jobs/${params.id}`);
   const data = await res.json();
   return data;
 };

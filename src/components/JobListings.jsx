@@ -3,6 +3,7 @@ import JobListing from "./JobListing";
 import { useEffect } from "react";
 import { useState } from "react";
 import Spinner from "./Spinner";
+import API_URL from "../api";
 
 const JobListings = ({ isHome = false }) => {
   const [jobs, setJobs] = useState([]);
@@ -10,7 +11,9 @@ const JobListings = ({ isHome = false }) => {
 
   useEffect(() => {
     const fetchJobs = async () => {
-      const apiUrl = isHome ? "/api/jobs?_page=1&_per_page=3" : "/api/jobs";
+      const apiUrl = isHome
+        ? `${API_URL}/jobs?_page=1&_per_page=3`
+        : `${API_URL}/jobs`;
       try {
         const res = await fetch(apiUrl);
         const data = await res.json();
